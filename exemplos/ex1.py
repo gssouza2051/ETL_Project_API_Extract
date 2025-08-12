@@ -3,8 +3,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-senha_teste = os.getenv("senha_teste")
-print(f'Senha de teste: {senha_teste}')
+senha_banco = os.getenv("senha_banco")
 
 def forma_1():
     url = 'https://jsonplaceholder.typicode.com/posts/1'
