@@ -1,52 +1,104 @@
-Aqui está um exemplo de README para o seu arquivo `exemplo_05.py`, incluindo instruções de instalação e uma explicação sobre o que o código faz.
+# ETL Project API Extract - Bitcoin
 
-# Exemplo 05 - Uso da API OpenAI
+Este projeto realiza a extração periódica do preço do Bitcoin via API pública, armazena os dados em banco de dados (TinyDB ou PostgreSQL) e disponibiliza dashboards interativos para visualização dos dados.
 
-Este exemplo demonstra como fazer uma chamada à API OpenAI para obter uma resposta a uma pergunta específica. O código utiliza a biblioteca `requests` para enviar uma solicitação HTTP e a biblioteca `dotenv` para gerenciar variáveis de ambiente.
+## Estrutura do Projeto
+
+```
+.
+├── app/
+│   ├── dashboard_00.py      # Dashboard exemplo (dados fictícios)
+│   └── dashboard_01.py      # Dashboard real conectado ao PostgreSQL
+├── exemplos/
+│   └── ex1.py               # Exemplos de requisições HTTP
+├── src/
+│   ├── database.py          # Definição do modelo SQLAlchemy
+│   ├── pipeline_0.py        # ETL salvando em TinyDB (JSON)
+│   └── pipeline_1.py        # ETL salvando em PostgreSQL
+├── bitcoin.json             # Banco de dados TinyDB (JSON)
+├── requirements.txt         # Dependências do projeto
+├── .env                     # Variáveis de ambiente (credenciais banco)
+└── README.md                # Este arquivo
+```
 
 ## Pré-requisitos
 
-Antes de executar o código, você precisa ter o Python instalado em sua máquina. Além disso, você deve ter uma chave de API da OpenAI. 
+- Python 3.8+
+- PostgreSQL (para uso do pipeline_1.py e dashboard_01.py)
+- Conta na [Coinbase API](https://api.coinbase.com/v2/prices/spot) (pública, não requer autenticação)
 
 ## Instalação
 
-1. Clone este repositório ou baixe o arquivo `exemplo_05.py`.
-2. Crie um arquivo chamado `requirements.txt` e adicione as seguintes dependências:
+1. Clone o repositório:
+    ```sh
+    git clone <url-do-repo>
+    cd ETL_Project_API_Extract
+    ```
 
+2. Crie e ative um ambiente virtual:
+    ```sh
+    python -m venv .venv
+    # Windows:
+    .venv\Scripts\activate
+    # Linux/Mac:
+    source .venv/bin/activate
+    ```
+
+3. Instale as dependências:
+    ```sh
+    pip install -r requirements.txt
+    ```
+
+4. Configure o arquivo `.env` com as credenciais do seu banco PostgreSQL:
+    ```
+    USER_BANCO=seu_usuario
+    SENHA_BANCO=sua_senha
+    HOST_BANCO=host_do_postgres
+    PORTA_BANCO=5432
+    NOME_BANCO=nome_do_banco
+    ```
+
+## Como Executar
+
+### 1. Pipeline com TinyDB (JSON)
+
+Executa o ETL salvando os dados em um arquivo JSON (`bitcoin.json`):
+
+```sh
+python src/pipeline_0.py
 ```
-requests
-python-dotenv
+
+### 2. Pipeline com PostgreSQL
+
+Executa o ETL salvando os dados em uma tabela do PostgreSQL:
+
+```sh
+python src/pipeline_1.py
 ```
 
-3. Instale as dependências usando o pip:
+A tabela será criada automaticamente se não existir.
 
-```bash
-pip install -r requirements.txt
-```
+### 3. Dashboards
 
-4. Crie um arquivo `.env` na mesma pasta que o seu script e adicione sua chave de API da OpenAI:
+- **Dashboard de exemplo (dados fictícios):**
+    ```sh
+    streamlit run app/dashboard_00.py
+    ```
 
-```
-OPENAI_API_KEY=sua_chave_api_aqui
-```
-
-## Execução
-
-Para executar o exemplo, use o seguinte comando no terminal:
-
-```bash
-python exemplos/exemplo_05.py
-```
-
-## O que o código faz
-
-- O código carrega as variáveis de ambiente do arquivo `.env`.
-- Define a URL da API OpenAI e os cabeçalhos necessários para a solicitação.
-- Cria um objeto de dados que contém o modelo a ser usado e a mensagem do usuário.
-- Envia uma solicitação POST para a API e imprime a resposta recebida, que contém a resposta à pergunta "Qual é a capital da França?".
+- **Dashboard real (dados do PostgreSQL):**
+    ```sh
+    streamlit run app/dashboard_01.py
+    ```
 
 ## Observações
 
-Certifique-se de que sua chave de API está correta e que você tem acesso à API OpenAI.
+- O arquivo [`src/database.py`](src/database.py) define o modelo da tabela `bitcoin_precos` usada no banco.
+- O arquivo [`src/pipeline_1.py`](src/pipeline_1.py) faz a extração, transformação e carga dos dados no PostgreSQL.
+- O dashboard [`app/dashboard_01.py`](app/dashboard_01.py) lê e exibe os dados do banco em tempo real.
+- O arquivo `.env` **não deve ser versionado** (já está no `.gitignore`).
 
-Sinta-se à vontade para ajustar qualquer parte do README conforme necessário!
+## Licença
+
+Este projeto é apenas para finseducacionais.
+
+---
